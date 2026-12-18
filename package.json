@@ -1,6 +1,6 @@
 {
   "name": "@jswork/react-ant-calls",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Callable antd modals, prompts, messages, and notifications via react-call provider and hook.",
   "homepage": "https://afeiship.github.io/react-ant-calls/",
   "license": "MIT",
