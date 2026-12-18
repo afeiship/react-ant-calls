@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import type { Callable } from 'react-call';
+import type { CallFunction } from 'react-call';
 import { Alert, type AlertProps } from './alert';
 import { Confirm, type ConfirmProps } from './confirm';
 import { Prompt, type PromptProps } from './prompt';
@@ -8,10 +8,10 @@ import { msg } from './msg';
 import { notif } from './notification';
 
 export interface Calls {
-  alert: Callable<AlertProps, void, {}>;
-  confirm: Callable<ConfirmProps, boolean, {}>;
-  prompt: Callable<PromptProps, string | null, {}>;
-  dialog: Callable<DialogProps, boolean, {}>;
+  alert: CallFunction<AlertProps, void>;
+  confirm: CallFunction<ConfirmProps, boolean>;
+  prompt: CallFunction<PromptProps, string | null>;
+  dialog: CallFunction<DialogProps, boolean>;
   msg: typeof msg;
   notif: typeof notif;
 }
@@ -21,10 +21,10 @@ const CallsContext = createContext<Calls | null>(null);
 export function CallsProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
-      alert: Alert,
-      confirm: Confirm,
-      prompt: Prompt,
-      dialog: Dialog,
+      alert: Alert.call,
+      confirm: Confirm.call,
+      prompt: Prompt.call,
+      dialog: Dialog.call,
       msg,
       notif,
     }),
