@@ -2,18 +2,81 @@
   "name": "@jswork/react-ant-calls",
   "version": "1.0.0",
   "description": "Callable antd modals, prompts, messages, and notifications via react-call provider and hook.",
-  "homepage": "https://js.work",
-  "type": "module",
-  "private": true,
-  "workspaces": [
-    "packages/*"
+  "homepage": "https://afeiship.github.io/react-ant-calls/",
+  "license": "MIT",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
   ],
   "scripts": {
-    "dev": "pnpm --filter example dev",
-    "docs": "node scripts/markdown.js",
-    "pre:build": "pnpm run docs",
-    "test": "pnpm --filter @jswork/react-ant-calls test",
-    "build": "pnpm --filter @jswork/react-ant-calls build",
-    "publish": "pnpm --filter @jswork/react-ant-calls release"
-  }
+    "build": "rslib",
+    "dev": "rspress dev",
+    "test": "rstest",
+    "test:watch": "rstest --watch",
+    "typecheck": "tsc --noEmit",
+    "docs:build": "rspress build && node scripts/stamp.mjs",
+    "docs:preview": "rspress preview",
+    "release": "release-it"
+  },
+  "peerDependencies": {
+    "@ant-design/icons": "*",
+    "antd": "*",
+    "react": "*",
+    "react-call": "^2.0.0",
+    "react-dom": "*"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "^5.0.0",
+    "@jswork/build-stamp": "1.0.1",
+    "@jswork/react-pwa-promotion": "^1.1.1",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rsbuild/plugin-tailwindcss": "^2.0.5",
+    "@rslib/core": "^1.1.1",
+    "@rspress/core": "^2.1.6",
+    "@rspress/plugin-api-docgen": "^2.1.6",
+    "@rspress/plugin-preview": "^2.1.6",
+    "@rstest/adapter-rslib": "^0.12.6",
+    "@rstest/core": "^0.12.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "antd": "^5.0.0",
+    "happy-dom": "^20.14.6",
+    "react": "^19.3.1",
+    "react-call": "^2.0.2",
+    "react-dom": "^19.3.1",
+    "release-it": "^21.0.2",
+    "typescript": "^6.0.3"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "react",
+    "antd",
+    "modal",
+    "prompt",
+    "notification",
+    "react-call"
+  ]
 }

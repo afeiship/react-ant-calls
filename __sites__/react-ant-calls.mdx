@@ -1,0 +1,129 @@
+# useCalls
+
+命令式调用 Ant Design 弹窗的 hook，必须在 `CallsProvider` 下使用。
+
+文档示例使用 Tailwind CSS 编写布局，重点看 `useCalls()` 的用法。
+
+## alert
+
+无返回值的提示弹窗，支持 `info` / `success` / `warning` / `error` 四种类型。
+
+```jsx preview
+import { CallsProvider, useCalls } from '@jswork/react-ant-calls';
+
+function Demo() {
+  const { alert } = useCalls();
+  return (
+    <div className="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-white p-6">
+      {['info', 'success', 'warning', 'error'].map((type) => (
+        <button
+          key={type}
+          type="button"
+          className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm"
+          onClick={() => alert({ title: type, content: `这是一条 ${type} 提示`, type })}
+        >
+          {type}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default () => (
+  <CallsProvider>
+    <Demo />
+  </CallsProvider>
+);
+```
+
+## confirm / prompt
+
+`confirm` 返回 `boolean`，`prompt` 返回 `string | null`，均可通过 `await` 等待用户操作。
+
+```jsx preview
+import { useState } from 'react';
+import { CallsProvider, useCalls } from '@jswork/react-ant-calls';
+
+function Demo() {
+  const { confirm, prompt } = useCalls();
+  const [log, setLog] = useState([]);
+  const add = (text) => setLog((prev) => [text, ...prev].slice(0, 4));
+
+  return (
+    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className="rounded-lg bg-slate-600 px-3 py-1.5 text-sm text-white"
+          onClick={async () => add(`confirm => ${await confirm({ title: '确认', content: '继续吗？' })}`)}
+        >
+          confirm
+        </button>
+        <button
+          type="button"
+          className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm text-white"
+          onClick={async () => add(`prompt => ${await prompt({ title: '输入', content: '请输入', initialValue: 'Hello' })}`)}
+        >
+          prompt
+        </button>
+      </div>
+      <ul className="text-sm text-slate-500">
+        {log.map((line, i) => <li key={i}>{line}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+export default () => (
+  <CallsProvider>
+    <Demo />
+  </CallsProvider>
+);
+```
+
+## dialog
+
+`dialog` 直接透传 antd `ModalProps`，可用 `useDialogClose()` 在自定义内容里关闭。
+
+```tsx
+import { Modal } from 'antd';
+import { useDialogClose } from '@jswork/react-ant-calls';
+
+function CustomBody() {
+  const close = useDialogClose();
+  return <button onClick={() => close(true)}>关闭并确认</button>;
+}
+
+await dialog({ title: '自定义', content: <CustomBody /> });
+```
+
+## msg / notif
+
+`msg` 封装 `message.success/error/info/warning`，`notif` 封装 `notification` 的同类方法与 `open` / `destroy`。
+
+```tsx
+const { msg, notif } = useCalls();
+
+msg.success('保存成功');
+notif.info({ message: '通知标题', description: '通知内容' });
+```
+
+## createCallableModal
+
+底层工厂，可基于任意渲染函数创建新的可调用弹窗：
+
+```ts
+import { createCallableModal } from '@jswork/react-ant-calls';
+
+const MyModal = createCallableModal<{ message: string }, boolean>(
+  ({ props, api }) => (
+    <Modal open={api.open} onOk={() => api.close(true)} afterClose={api.afterClose}>
+      {props.message}
+    </Modal>
+  )
+);
+```
+
+## API
+
+<API moduleName="CallsProvider" />

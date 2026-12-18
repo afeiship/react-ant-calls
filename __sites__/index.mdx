@@ -1,0 +1,86 @@
+---
+title: 介绍
+---
+
+# react-ant-calls
+
+通过 `react-call` + Ant Design 实现的命令式弹窗：`alert` / `confirm` / `prompt` / `dialog` 以 Promise 调用，`msg` / `notif` 封装 message 与 notification。
+
+在应用根部包一层 `CallsProvider`，之后任意组件用 `useCalls()` 拿到全部调用能力。
+
+```jsx preview
+import { useState } from 'react';
+import { CallsProvider, useCalls } from '@jswork/react-ant-calls';
+import '@jswork/react-ant-calls/style.css';
+
+function Demo() {
+  const calls = useCalls();
+  const [result, setResult] = useState('尚未操作');
+
+  return (
+    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white"
+          onClick={() => calls.alert({ title: '提示', content: '这是一条 alert' })}
+        >
+          alert
+        </button>
+        <button
+          type="button"
+          className="rounded-lg bg-slate-600 px-3 py-1.5 text-sm text-white"
+          onClick={async () => {
+            const ok = await calls.confirm({ title: '确认', content: '是否继续？' });
+            setResult(`confirm => ${String(ok)}`);
+          }}
+        >
+          confirm
+        </button>
+        <button
+          type="button"
+          className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm text-white"
+          onClick={async () => {
+            const value = await calls.prompt({ title: '输入', content: '请输入内容' });
+            setResult(`prompt => ${value}`);
+          }}
+        >
+          prompt
+        </button>
+        <button
+          type="button"
+          className="rounded-lg bg-amber-600 px-3 py-1.5 text-sm text-white"
+          onClick={() => calls.msg.success('操作成功')}
+        >
+          message
+        </button>
+      </div>
+      <p className="text-sm text-slate-500">结果：{result}</p>
+    </div>
+  );
+}
+
+export default () => (
+  <CallsProvider>
+    <Demo />
+  </CallsProvider>
+);
+```
+
+## 安装
+
+```bash
+pnpm add @jswork/react-ant-calls antd @ant-design/icons react-call
+```
+
+`react` / `react-dom` / `antd` / `@ant-design/icons` / `react-call` 是 peerDependencies，需要由宿主安装。
+
+## 命令
+
+```bash
+pnpm dev         # Rspress 文档站开发服务器（默认端口 4321）
+pnpm build       # 构建库到 dist/
+pnpm test        # Rstest 测试
+pnpm typecheck   # 类型检查
+pnpm docs:build  # 构建静态文档站到 doc_build/
+```

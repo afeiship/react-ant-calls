@@ -39,6 +39,19 @@ npm install -S @jswork/react-ant-calls
   }
   ```
 
+## development
+
+单包工程（rslib + Rspress + Rstest），文档站即预览站。
+
+```bash
+pnpm install
+pnpm dev          # Rspress 文档站，端口 4321
+pnpm build        # 构建库到 dist/（ESM + d.ts + style.css）
+pnpm test         # Rstest 测试
+pnpm typecheck    # 类型检查
+pnpm docs:build   # 构建静态文档站到 doc_build/
+```
+
 ## preview
 - https://afeiship.github.io/react-ant-calls/
 
