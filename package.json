@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@ant-design/icons": "^5.0.0",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "@jswork/build-stamp": "1.0.1",
     "@jswork/react-pwa-promotion": "^1.1.1",
     "@rsbuild/plugin-react": "^2.1.1",

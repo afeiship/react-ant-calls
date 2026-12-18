@@ -33,6 +33,9 @@ export default defineConfig({
     },
     plugins: [pluginTailwindcss()],
     source: {
+      // antd 5 静态 message/notification 依赖独立 React root；React 19 移除了
+      // react-dom 顶层 createRoot，必须在应用代码执行前注入官方补丁。
+      preEntry: '@ant-design/v5-patch-for-react-19',
       define: {
         __DOC_BASE__: JSON.stringify(BASE),
         __DOC_DEV__: JSON.stringify(process.env.NODE_ENV === 'development'),

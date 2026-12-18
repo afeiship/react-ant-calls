@@ -39,6 +39,21 @@ npm install -S @jswork/react-ant-calls
   }
   ```
 
+## React 19 兼容性
+
+`msg` / `notif` 基于 antd 5 的静态 `message` / `notification` API，它们需要独立的 React root。React 19 从 `react-dom` 顶层移除了 `createRoot`，因此使用 React 19 的应用需在入口引入 antd 官方补丁，否则静态 `message` / `notification` 不会渲染（`alert` / `confirm` / `prompt` / `dialog` 不受影响）：
+
+```ts
+// main.tsx — 放在应用最顶部
+import '@ant-design/v5-patch-for-react-19';
+```
+
+```shell
+npm install -S @ant-design/v5-patch-for-react-19
+```
+
+React 18 及以下无需此补丁。本仓库文档站已在 `rspress.config.ts` 的 `source.preEntry` 中注入。
+
 ## development
 
 单包工程（rslib + Rspress + Rstest），文档站即预览站。
